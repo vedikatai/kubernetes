@@ -66,7 +66,7 @@ type NetworkPolicySpec struct {
 	// the ingress rules for each are combined additively.
 	// This field is optional. If it is not specified, it defaults to an empty selector.
 	// +optional
-	PodSelector metav1.LabelSelector `json:"podSelector" protobuf:"bytes,1,opt,name=podSelector"`
+	PodSelector metav1.LabelSelector `json:"podSelector,omitempty" protobuf:"bytes,1,opt,name=podSelector"`
 
 	// ingress is a list of ingress rules to be applied to the selected pods.
 	// Traffic is allowed to a pod if there are no NetworkPolicies selecting the pod
@@ -626,7 +626,7 @@ type IngressClassParametersReference struct {
 	// scope represents if this refers to a cluster or namespace scoped resource.
 	// This may be set to "Cluster" (default) or "Namespace".
 	// +optional
-	Scope *string `json:"scope" protobuf:"bytes,4,opt,name=scope"`
+	Scope *string `json:"scope,omitempty" protobuf:"bytes,4,opt,name=scope"`
 
 	// namespace is the namespace of the resource being referenced. This field is
 	// required when scope is set to "Namespace" and must be unset when scope is set to

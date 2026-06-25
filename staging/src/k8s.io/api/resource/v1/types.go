@@ -579,7 +579,7 @@ type CapacityRequestPolicy struct {
 	// that does not contain an entry for it in DeviceRequest's Capacity.
 	//
 	// +optional
-	Default *resource.Quantity `json:"default" protobuf:"bytes,1,opt,name=default"`
+	Default *resource.Quantity `json:"default,omitempty" protobuf:"bytes,1,opt,name=default"`
 
 	// ValidValues defines a set of acceptable quantity values in consuming requests.
 	//
@@ -894,7 +894,7 @@ type ResourceClaim struct {
 	// The spec is immutable.
 	// +k8s:alpha(since: "1.36")=+k8s:immutable
 	// +optional
-	Spec ResourceClaimSpec `json:"spec" protobuf:"bytes,2,name=spec"`
+	Spec ResourceClaimSpec `json:"spec,omitempty" protobuf:"bytes,2,name=spec"`
 
 	// Status describes whether the claim is ready to use and what has been allocated.
 	// +optional
@@ -906,7 +906,7 @@ type ResourceClaimSpec struct {
 	// Devices defines how to request devices.
 	//
 	// +optional
-	Devices DeviceClaim `json:"devices" protobuf:"bytes,1,name=devices"`
+	Devices DeviceClaim `json:"devices,omitempty" protobuf:"bytes,1,name=devices"`
 
 	// Controller is tombstoned since Kubernetes 1.32 where
 	// it got removed. May be reused once decoding v1alpha3 is no longer
@@ -926,7 +926,7 @@ type DeviceClaim struct {
 	// +k8s:alpha(since: "1.36")=+k8s:unique=map
 	// +k8s:alpha(since: "1.36")=+k8s:listMapKey=name
 	// +k8s:alpha(since: "1.36")=+k8s:maxItems=32
-	Requests []DeviceRequest `json:"requests" protobuf:"bytes,1,name=requests"`
+	Requests []DeviceRequest `json:"requests,omitempty" protobuf:"bytes,1,name=requests"`
 
 	// These constraints must be satisfied by the set of devices that get
 	// allocated for the claim.
@@ -1956,7 +1956,7 @@ type DeviceClass struct {
 	//
 	// Changing the spec automatically increments the metadata.generation number.
 	// +optional
-	Spec DeviceClassSpec `json:"spec" protobuf:"bytes,2,name=spec"`
+	Spec DeviceClassSpec `json:"spec,omitempty" protobuf:"bytes,2,name=spec"`
 }
 
 // DeviceClassSpec is used in a [DeviceClass] to define what can be allocated
@@ -2039,7 +2039,7 @@ type ResourceClaimTemplate struct {
 	// control plane for a Pod when needed and then not get updated
 	// anymore.
 	// +optional
-	Spec ResourceClaimTemplateSpec `json:"spec" protobuf:"bytes,2,name=spec"`
+	Spec ResourceClaimTemplateSpec `json:"spec,omitempty" protobuf:"bytes,2,name=spec"`
 }
 
 // ResourceClaimTemplateSpec contains the metadata and fields for a ResourceClaim.
@@ -2054,7 +2054,7 @@ type ResourceClaimTemplateSpec struct {
 	// into the ResourceClaim that gets created from this template. The
 	// same fields as in a ResourceClaim are also valid here.
 	// +optional
-	Spec ResourceClaimSpec `json:"spec" protobuf:"bytes,2,name=spec"`
+	Spec ResourceClaimSpec `json:"spec,omitempty" protobuf:"bytes,2,name=spec"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
@@ -2140,7 +2140,7 @@ type AllocatedDeviceStatus struct {
 	// +k8s:alpha(since: "1.37")=+k8s:optional
 	// +k8s:alpha(since: "1.37")=+k8s:listType=map
 	// +k8s:alpha(since: "1.37")=+k8s:listMapKey=type
-	Conditions []metav1.Condition `json:"conditions" protobuf:"bytes,4,opt,name=conditions"`
+	Conditions []metav1.Condition `json:"conditions,omitempty" protobuf:"bytes,4,opt,name=conditions"`
 
 	// Data contains arbitrary driver-specific data.
 	//

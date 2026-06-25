@@ -642,7 +642,7 @@ type CSINodeDriver struct {
 	// This can be empty if driver does not support topology.
 	// +optional
 	// +listType=atomic
-	TopologyKeys []string `json:"topologyKeys" protobuf:"bytes,3,rep,name=topologyKeys"`
+	TopologyKeys []string `json:"topologyKeys,omitempty" protobuf:"bytes,3,rep,name=topologyKeys"`
 
 	// allocatable represents the volume resources of a node that are available for scheduling.
 	// This field is beta.

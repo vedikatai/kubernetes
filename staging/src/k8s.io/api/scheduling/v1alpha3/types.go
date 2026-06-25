@@ -141,7 +141,7 @@ type PodGroupTemplate struct {
 	// +k8s:ifDisabled(TopologyAwareWorkloadScheduling)=+k8s:forbidden
 	// +k8s:ifEnabled(TopologyAwareWorkloadScheduling)=+k8s:optional
 	// +k8s:immutable
-	SchedulingConstraints *PodGroupSchedulingConstraints `json:"schedulingConstraints" protobuf:"bytes,3,opt,name=schedulingConstraints"`
+	SchedulingConstraints *PodGroupSchedulingConstraints `json:"schedulingConstraints,omitempty" protobuf:"bytes,3,opt,name=schedulingConstraints"`
 
 	// ResourceClaims defines which ResourceClaims may be shared among Pods in
 	// the group. Pods consume the devices allocated to a PodGroup's claim by
@@ -389,7 +389,7 @@ type PodGroupSpec struct {
 	// +optional
 	// +k8s:optional
 	// +k8s:immutable
-	PodGroupTemplateRef *PodGroupTemplateReference `json:"podGroupTemplateRef" protobuf:"bytes,1,opt,name=podGroupTemplateRef"`
+	PodGroupTemplateRef *PodGroupTemplateReference `json:"podGroupTemplateRef,omitempty" protobuf:"bytes,1,opt,name=podGroupTemplateRef"`
 
 	// SchedulingPolicy defines the scheduling policy for this instance of the PodGroup.
 	// Controllers are expected to fill this field by copying it from a PodGroupTemplate.
@@ -570,7 +570,7 @@ type PodGroupTemplateReference struct {
 	// +optional
 	// +k8s:optional
 	// +k8s:unionMember
-	Workload *WorkloadPodGroupTemplateReference `json:"workload" protobuf:"bytes,1,opt,name=workload"`
+	Workload *WorkloadPodGroupTemplateReference `json:"workload,omitempty" protobuf:"bytes,1,opt,name=workload"`
 }
 
 // WorkloadPodGroupTemplateReference references the PodGroupTemplate within the Workload object.

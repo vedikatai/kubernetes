@@ -211,7 +211,7 @@ type PodFailurePolicyOnPodConditionsPattern struct {
 	// it is required that the specified status equals the pod condition status.
 	// Defaults to True.
 	// +optional
-	Status corev1.ConditionStatus `json:"status" protobuf:"bytes,2,req,name=status"`
+	Status corev1.ConditionStatus `json:"status,omitempty" protobuf:"bytes,2,req,name=status"`
 }
 
 // PodFailurePolicyRule describes how a pod failure is handled when the requirements are met.
