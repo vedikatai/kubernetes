@@ -71,8 +71,6 @@ var (
 		[]string{"group", "version", "resource", "subresource", "removed_release"},
 	)
 
-	// TODO(a-robinson): Add unit tests for the handling of these metrics once
-	// the upstream library supports it.
 	requestCounter = compbasemetrics.NewCounterVec(
 		&compbasemetrics.CounterOpts{
 			Subsystem:      APIServerComponent,

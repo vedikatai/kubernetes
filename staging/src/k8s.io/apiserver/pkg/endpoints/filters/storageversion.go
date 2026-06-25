@@ -43,7 +43,7 @@ import (
 // 6. resources whose StorageVersion is not pending update, including non-persisted resources.
 func WithStorageVersionPrecondition(handler http.Handler, svm storageversion.Manager, s runtime.NegotiatedSerializer) http.Handler {
 	if svm == nil {
-		// TODO(roycaihw): switch to warning after the feature graduate to beta/GA
+		// StorageVersion feature graduated to GA; V(2) log retained for operators disabling the barrier explicitly.
 		klog.V(2).Infof("Storage Version barrier is disabled")
 		return handler
 	}

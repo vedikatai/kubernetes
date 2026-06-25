@@ -131,7 +131,7 @@ func (d director) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 			if path == "/apis" || path == "/apis/" {
 				klog.V(5).Infof("%v: %v %q satisfied by gorestful with webservice %v", d.name, req.Method, path, ws.RootPath())
 				// don't use servemux here because gorestful servemuxes get messed up when removing webservices
-				// TODO fix gorestful, remove TPRs, or stop using gorestful
+				// TPRs were removed in 1.7; gorestful path matching still requires direct Dispatch here.
 				d.goRestfulContainer.Dispatch(w, req)
 				return
 			}
@@ -141,7 +141,7 @@ func (d director) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 			if len(path) == len(ws.RootPath()) || path[len(ws.RootPath())] == '/' {
 				klog.V(5).Infof("%v: %v %q satisfied by gorestful with webservice %v", d.name, req.Method, path, ws.RootPath())
 				// don't use servemux here because gorestful servemuxes get messed up when removing webservices
-				// TODO fix gorestful, remove TPRs, or stop using gorestful
+				// TPRs were removed in 1.7; gorestful path matching still requires direct Dispatch here.
 				d.goRestfulContainer.Dispatch(w, req)
 				return
 			}

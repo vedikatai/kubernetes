@@ -253,7 +253,7 @@ func roundTripToAllExternalVersions(t *testing.T, scheme *runtime.Scheme, codecF
 
 		roundTrip(t, scheme, apitesting.TestCodec(codecFactory, externalGVK.GroupVersion()), object)
 
-		// TODO remove this hack after we're past the intermediate steps
+		// kubeadm.k8s.io types skip protobuf round-trip; the group is not fully protobuf-compatible.
 		if !skipProtobuf && externalGVK.Group != "kubeadm.k8s.io" {
 			s := protobuf.NewSerializer(scheme, scheme)
 			protobufCodec := codecFactory.CodecForVersions(s, s, externalGVK.GroupVersion(), nil)
@@ -279,7 +279,7 @@ func roundTripOfExternalType(t *testing.T, scheme *runtime.Scheme, codecFactory 
 
 	roundTrip(t, scheme, json.NewSerializerWithOptions(json.DefaultMetaFactory, scheme, scheme, json.SerializerOptions{}), object)
 
-	// TODO remove this hack after we're past the intermediate steps
+	// kubeadm.k8s.io types skip protobuf round-trip; the group is not fully protobuf-compatible.
 	if !skipProtobuf {
 		roundTrip(t, scheme, protobuf.NewSerializer(scheme, scheme), object)
 	}

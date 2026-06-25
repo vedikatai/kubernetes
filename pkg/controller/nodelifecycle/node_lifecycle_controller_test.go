@@ -2481,7 +2481,6 @@ func TestMonitorNodeHealthMarkPodsNotReadyRetry(t *testing.T) {
 // NodeController is just responsible for enqueuing the node to tainting queue from which taint manager picks up
 // and evicts the pods on the node.
 func TestApplyNoExecuteTaints(t *testing.T) {
-	// TODO: Remove skip once https://github.com/kubernetes/kubernetes/pull/114607 merges.
 	if goruntime.GOOS == "windows" {
 		t.Skip("Skipping test on Windows.")
 	}
@@ -2720,7 +2719,6 @@ func TestApplyNoExecuteTaints(t *testing.T) {
 // TestApplyNoExecuteTaintsToUnreachableNode ensures a NoExecute taint is applied to node that hasn't posted the
 // node status for a period greater than nodeMonitorGracePeriod.
 func TestApplyNoExecuteTaintsToUnreachableNode(t *testing.T) {
-	// TODO: Remove skip once https://github.com/kubernetes/kubernetes/pull/114607 merges.
 	if goruntime.GOOS == "windows" {
 		t.Skip("Skipping test on Windows.")
 	}
@@ -2904,7 +2902,6 @@ func TestApplyNoExecuteTaintsToUnreachableNode(t *testing.T) {
 
 // TestApplyNoExecuteTaintsToNodesEnqueueTwice ensures we taint every node with NoExecute even if enqueued twice
 func TestApplyNoExecuteTaintsToNodesEnqueueTwice(t *testing.T) {
-	// TODO: Remove skip once https://github.com/kubernetes/kubernetes/pull/114607 merges.
 	if goruntime.GOOS == "windows" {
 		t.Skip("Skipping test on Windows.")
 	}

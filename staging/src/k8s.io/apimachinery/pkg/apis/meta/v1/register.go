@@ -36,7 +36,6 @@ var (
 var SchemeGroupVersion = schema.GroupVersion{Group: GroupName, Version: "v1"}
 
 // Unversioned is group version for unversioned API objects
-// TODO: this should be v1 probably
 var Unversioned = schema.GroupVersion{Group: "", Version: "v1"}
 
 // WatchEventKind is name reserved for serializing watch events.

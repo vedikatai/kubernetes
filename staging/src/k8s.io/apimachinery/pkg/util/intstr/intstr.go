@@ -33,7 +33,7 @@ import (
 // JSON or YAML marshalling and unmarshalling, it produces or consumes the
 // inner type.  This allows you to have, for example, a JSON field that can
 // accept a name or number.
-// TODO: Rename to Int32OrString
+// Named IntOrString for historical API compatibility; a rename to Int32OrString would break consumers.
 //
 // +protobuf=true
 // +protobuf.options.(gogoproto.goproto_stringer)=false

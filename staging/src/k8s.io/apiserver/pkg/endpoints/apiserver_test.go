@@ -849,7 +849,7 @@ func (UnimplementedRESTStorage) GetSingularName() string {
 // method, that it is literally not registered with the server.  In the past,
 // we registered everything, and returned method not supported if it didn't support
 // a verb.  Now we literally do not register a storage if it does not implement anything.
-// TODO: in future, we should update proxy/redirect
+// proxy/redirect REST verbs were removed; unimplemented storage simply omits registration.
 func TestUnimplementedRESTStorage(t *testing.T) {
 	type T struct {
 		Method  string
