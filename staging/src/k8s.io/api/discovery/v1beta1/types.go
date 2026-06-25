@@ -63,7 +63,7 @@ type EndpointSlice struct {
 	// maximum of 100 ports.
 	// +optional
 	// +listType=atomic
-	Ports []EndpointPort `json:"ports" protobuf:"bytes,3,rep,name=ports"`
+	Ports []EndpointPort `json:"ports,omitempty" protobuf:"bytes,3,rep,name=ports"`
 }
 
 // AddressType represents the type of address referred to by an endpoint.

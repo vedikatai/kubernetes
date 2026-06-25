@@ -169,7 +169,7 @@ type FlowSchemaSpec struct {
 	// MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000].
 	// Note that if the precedence is not specified, it will be set to 1000 as default.
 	// +optional
-	MatchingPrecedence int32 `json:"matchingPrecedence" protobuf:"varint,2,opt,name=matchingPrecedence"`
+	MatchingPrecedence int32 `json:"matchingPrecedence,omitempty" protobuf:"varint,2,opt,name=matchingPrecedence"`
 	// `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema.
 	// `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
 	// +optional
@@ -341,7 +341,7 @@ type ResourcePolicyRule struct {
 	// This list may be empty, but only if `clusterScope` is true.
 	// +optional
 	// +listType=set
-	Namespaces []string `json:"namespaces" protobuf:"bytes,5,rep,name=namespaces"`
+	Namespaces []string `json:"namespaces,omitempty" protobuf:"bytes,5,rep,name=namespaces"`
 }
 
 // NonResourcePolicyRule is a predicate that matches non-resource requests according to their verb and the
@@ -504,7 +504,7 @@ type LimitedPriorityLevelConfiguration struct {
 	// at the expense of every other priority level.
 	// This field has a default value of 30.
 	// +optional
-	NominalConcurrencyShares int32 `json:"nominalConcurrencyShares" protobuf:"varint,1,opt,name=nominalConcurrencyShares"`
+	NominalConcurrencyShares int32 `json:"nominalConcurrencyShares,omitempty" protobuf:"varint,1,opt,name=nominalConcurrencyShares"`
 
 	// `limitResponse` indicates what to do with requests that can not be executed right now
 	LimitResponse LimitResponse `json:"limitResponse,omitempty" protobuf:"bytes,2,opt,name=limitResponse"`
@@ -620,7 +620,7 @@ type QueuingConfiguration struct {
 	// associated flow schemas irrelevant.  This field has a default
 	// value of 64.
 	// +optional
-	Queues int32 `json:"queues" protobuf:"varint,1,opt,name=queues"`
+	Queues int32 `json:"queues,omitempty" protobuf:"varint,1,opt,name=queues"`
 
 	// `handSize` is a small positive number that configures the
 	// shuffle sharding of requests into queues.  When enqueuing a request
@@ -634,14 +634,14 @@ type QueuingConfiguration struct {
 	// documentation for more extensive guidance on setting this
 	// field.  This field has a default value of 8.
 	// +optional
-	HandSize int32 `json:"handSize" protobuf:"varint,2,opt,name=handSize"`
+	HandSize int32 `json:"handSize,omitempty" protobuf:"varint,2,opt,name=handSize"`
 
 	// `queueLengthLimit` is the maximum number of requests allowed to
 	// be waiting in a given queue of this priority level at a time;
 	// excess requests are rejected.  This value must be positive.  If
 	// not specified, it will be defaulted to 50.
 	// +optional
-	QueueLengthLimit int32 `json:"queueLengthLimit" protobuf:"varint,3,opt,name=queueLengthLimit"`
+	QueueLengthLimit int32 `json:"queueLengthLimit,omitempty" protobuf:"varint,3,opt,name=queueLengthLimit"`
 }
 
 // PriorityLevelConfigurationConditionType is a valid value for PriorityLevelConfigurationStatusCondition.Type

@@ -58,7 +58,7 @@ type EndpointSlice struct {
 	// +optional
 	// +listType=atomic
 	// +k8s:alpha(since: "1.36")=+k8s:optional
-	Endpoints []Endpoint `json:"endpoints" protobuf:"bytes,2,rep,name=endpoints"`
+	Endpoints []Endpoint `json:"endpoints,omitempty" protobuf:"bytes,2,rep,name=endpoints"`
 
 	// ports specifies the list of network ports exposed by each endpoint in
 	// this slice. Each port must have a unique name. Each slice may include a
@@ -68,7 +68,7 @@ type EndpointSlice struct {
 	// EndpointSlices used for other purposes may have an empty ports list.
 	// +optional
 	// +listType=atomic
-	Ports []EndpointPort `json:"ports" protobuf:"bytes,3,rep,name=ports"`
+	Ports []EndpointPort `json:"ports,omitempty" protobuf:"bytes,3,rep,name=ports"`
 }
 
 // AddressType represents the type of address referred to by an endpoint.
