@@ -483,6 +483,7 @@ type DeploymentSpec struct {
 	// DEPRECATED.
 	// rollbackTo is the config this deployment is rolling back to. Will be cleared after rollback is done.
 	// +optional
+	// TODO: deprecation needs target removal version
 	RollbackTo *RollbackConfig `json:"rollbackTo,omitempty" protobuf:"bytes,8,opt,name=rollbackTo"`
 
 	// progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it

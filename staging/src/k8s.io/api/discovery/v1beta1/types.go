@@ -126,6 +126,7 @@ type Endpoint struct {
 	//   endpoint is located. This should match the corresponding node label.
 	// This field is deprecated and will be removed in future api versions.
 	// +optional
+	// TODO: deprecation needs target removal version
 	Topology map[string]string `json:"topology,omitempty" protobuf:"bytes,5,opt,name=topology"`
 
 	// nodeName represents the name of the Node hosting this endpoint. This can
