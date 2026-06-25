@@ -91,15 +91,19 @@ type Event struct {
 
 	// deprecatedSource is the deprecated field assuring backward compatibility with core.v1 Event type.
 	// +optional
+	// TODO: deprecation needs target removal version
 	DeprecatedSource corev1.EventSource `json:"deprecatedSource,omitempty" protobuf:"bytes,12,opt,name=deprecatedSource"`
 	// deprecatedFirstTimestamp is the deprecated field assuring backward compatibility with core.v1 Event type.
 	// +optional
+	// TODO: deprecation needs target removal version
 	DeprecatedFirstTimestamp metav1.Time `json:"deprecatedFirstTimestamp,omitempty" protobuf:"bytes,13,opt,name=deprecatedFirstTimestamp"`
 	// deprecatedLastTimestamp is the deprecated field assuring backward compatibility with core.v1 Event type.
 	// +optional
+	// TODO: deprecation needs target removal version
 	DeprecatedLastTimestamp metav1.Time `json:"deprecatedLastTimestamp,omitempty" protobuf:"bytes,14,opt,name=deprecatedLastTimestamp"`
 	// deprecatedCount is the deprecated field assuring backward compatibility with core.v1 Event type.
 	// +optional
+	// TODO: deprecation needs target removal version
 	DeprecatedCount int32 `json:"deprecatedCount,omitempty" protobuf:"varint,15,opt,name=deprecatedCount"`
 }
 

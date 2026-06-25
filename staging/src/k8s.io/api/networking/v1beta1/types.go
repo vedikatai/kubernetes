@@ -83,6 +83,7 @@ type IngressSpec struct {
 	// be used to set a default value for this field. For more information,
 	// refer to the IngressClass documentation.
 	// +optional
+	// TODO: deprecation needs target removal version
 	IngressClassName *string `json:"ingressClassName,omitempty" protobuf:"bytes,4,opt,name=ingressClassName"`
 
 	// backend is the default backend capable of servicing requests that don't match any

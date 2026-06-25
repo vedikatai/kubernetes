@@ -145,6 +145,7 @@ type DeploymentSpec struct {
 	// DEPRECATED.
 	// The config this deployment is rolling back to. Will be cleared after rollback is done.
 	// +optional
+	// TODO: deprecation needs target removal version
 	RollbackTo *RollbackConfig `json:"rollbackTo,omitempty" protobuf:"bytes,8,opt,name=rollbackTo"`
 
 	// The maximum time in seconds for a deployment to make progress before it
@@ -444,6 +445,7 @@ type DaemonSetSpec struct {
 	// A sequence number representing a specific generation of the template.
 	// Populated by the system. It can be set only during the creation.
 	// +optional
+	// TODO: deprecation needs target removal version
 	TemplateGeneration int64 `json:"templateGeneration,omitempty" protobuf:"varint,5,opt,name=templateGeneration"`
 
 	// The number of old history to retain to allow rollback.
@@ -655,6 +657,7 @@ type IngressSpec struct {
 	// be used to set a default value for this field. For more information,
 	// refer to the IngressClass documentation.
 	// +optional
+	// TODO: deprecation needs target removal version
 	IngressClassName *string `json:"ingressClassName,omitempty" protobuf:"bytes,4,opt,name=ingressClassName"`
 
 	// A default backend capable of servicing requests that don't match any

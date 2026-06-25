@@ -295,6 +295,7 @@ type IngressSpec struct {
 	// though the annotation is officially deprecated, for backwards compatibility
 	// reasons, ingress controllers should still honor that annotation if present.
 	// +optional
+	// TODO: deprecation needs target removal version
 	IngressClassName *string `json:"ingressClassName,omitempty" protobuf:"bytes,4,opt,name=ingressClassName"`
 
 	// defaultBackend is the backend that should handle requests that don't
