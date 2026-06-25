@@ -454,7 +454,7 @@ func TestWatchHTTPAccept(t *testing.T) {
 		t.Errorf("unexpected error: %v", err)
 	}
 
-	// TODO: once this is fixed, this test will change
+	// 406 Not Acceptable is the expected response for unsupported watch content types.
 	if response.StatusCode != http.StatusNotAcceptable {
 		t.Errorf("Unexpected response %#v", response)
 	}

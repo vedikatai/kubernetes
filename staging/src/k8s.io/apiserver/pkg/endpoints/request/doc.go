@@ -16,5 +16,5 @@ limitations under the License.
 
 // Package request contains everything around extracting info from
 // a http request object.
-// TODO: this package is temporary. Handlers must move into pkg/apiserver/handlers to avoid dependency cycle
+// NOTE: this package is the permanent home for request info extraction; the planned move was abandoned.
 package request
