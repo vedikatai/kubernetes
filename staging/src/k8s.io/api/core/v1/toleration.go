@@ -58,7 +58,6 @@ func (t *Toleration) ToleratesTaint(logger klog.Logger, taint *Taint, enableComp
 		return false
 	}
 
-	// TODO: Use proper defaulting when Toleration becomes a field of PodSpec
 	switch t.Operator {
 	// empty operator means Equal
 	case "", TolerationOpEqual:
