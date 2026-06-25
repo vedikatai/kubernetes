@@ -135,7 +135,6 @@ func TestNewManagerImplStartProbeMode(t *testing.T) {
 // happens, we will NOT delete devices; and no orphaned devices left.
 func TestDevicePluginReRegistration(t *testing.T) {
 	logger, tCtx := ktesting.NewTestContext(t)
-	// TODO: Remove skip once https://github.com/kubernetes/kubernetes/pull/115269 merges.
 	if goruntime.GOOS == "windows" {
 		t.Skip("Skipping test on Windows.")
 	}
@@ -217,7 +216,6 @@ func TestDevicePluginReRegistration(t *testing.T) {
 // Kubelet probe based mechanism
 func TestDevicePluginReRegistrationProbeMode(t *testing.T) {
 	logger, tCtx := ktesting.NewTestContext(t)
-	// TODO: Remove skip once https://github.com/kubernetes/kubernetes/pull/115269 merges.
 	if goruntime.GOOS == "windows" {
 		t.Skip("Skipping test on Windows.")
 	}

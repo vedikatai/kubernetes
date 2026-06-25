@@ -991,7 +991,7 @@ func (kl *Kubelet) makeEnvironmentVariables(ctx context.Context, pod *v1.Pod, co
 		// So, the master may set service env vars, or kubelet may.  In case both are doing
 		// it, we skip the key from the kubelet-generated ones so we don't have duplicate
 		// env vars.
-		// TODO: remove this next line once all platforms use apiserver+Pods.
+		// All platforms use apiserver+Pods; keep dedup so kubelet-generated env does not override master-set vars.
 		if _, present := tmpEnv[k]; !present {
 			result = append(result, kubecontainer.EnvVar{Name: k, Value: v})
 		}

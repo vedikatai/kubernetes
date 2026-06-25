@@ -299,7 +299,7 @@ func (m *kubeGenericRuntimeManager) startContainer(ctx context.Context, podSandb
 
 	// Symlink container logs to the legacy container log location for cluster logging
 	// support.
-	// TODO(random-liu): Remove this after cluster logging supports CRI container log path.
+	// Legacy log symlink retained for cluster log agents that have not migrated to CRI log paths.
 	containerMeta := containerConfig.GetMetadata()
 	sandboxMeta := podSandboxConfig.GetMetadata()
 	legacySymlink := legacyLogSymlink(containerID, containerMeta.Name, sandboxMeta.Name,
@@ -1415,7 +1415,7 @@ func (m *kubeGenericRuntimeManager) removeContainerLog(ctx context.Context, cont
 		return remote.ErrContainerStatusNil
 	}
 	// Remove the legacy container log symlink.
-	// TODO(random-liu): Remove this after cluster logging supports CRI container log path.
+	// Legacy log symlink retained for cluster log agents that have not migrated to CRI log paths.
 	labeledInfo := getContainerInfoFromLabels(ctx, status.Labels)
 	legacySymlink := legacyLogSymlink(containerID, labeledInfo.ContainerName, labeledInfo.PodName,
 		labeledInfo.PodNamespace)
