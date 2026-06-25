@@ -27,7 +27,7 @@ import (
 const GroupName = "meta.k8s.io"
 
 var (
-	// TODO: move SchemeBuilder with zz_generated.deepcopy.go to k8s.io/api.
+	// internalversion scheme stays in apimachinery; it is not a published k8s.io/api type.
 	// localSchemeBuilder and AddToScheme will stay in k8s.io/kubernetes.
 	SchemeBuilder      runtime.SchemeBuilder
 	localSchemeBuilder = &SchemeBuilder
