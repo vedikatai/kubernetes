@@ -35,12 +35,12 @@ type StorageVersion struct {
 
 	// spec is an empty spec. It is here to comply with Kubernetes API style.
 	// +optional
-	Spec StorageVersionSpec `json:"spec" protobuf:"bytes,2,opt,name=spec"`
+	Spec StorageVersionSpec `json:"spec,omitempty" protobuf:"bytes,2,opt,name=spec"`
 
 	// status on the version the API server instance can decode from and
 	// encode objects to when persisting objects in the backend.
 	// +optional
-	Status StorageVersionStatus `json:"status" protobuf:"bytes,3,opt,name=status"`
+	Status StorageVersionStatus `json:"status,omitempty" protobuf:"bytes,3,opt,name=status"`
 }
 
 // StorageVersionSpec is an empty spec.

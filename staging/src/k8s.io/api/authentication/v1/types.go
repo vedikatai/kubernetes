@@ -149,7 +149,7 @@ type TokenRequest struct {
 
 	// spec holds information about the request being evaluated
 	// +optional
-	Spec TokenRequestSpec `json:"spec" protobuf:"bytes,2,opt,name=spec"`
+	Spec TokenRequestSpec `json:"spec,omitempty" protobuf:"bytes,2,opt,name=spec"`
 
 	// status is filled in by the server and indicates whether the token can be authenticated.
 	// +optional
@@ -166,13 +166,13 @@ type TokenRequestSpec struct {
 	// trust between the target audiences.
 	// +optional
 	// +listType=atomic
-	Audiences []string `json:"audiences" protobuf:"bytes,1,rep,name=audiences"`
+	Audiences []string `json:"audiences,omitempty" protobuf:"bytes,1,rep,name=audiences"`
 
 	// expirationSeconds is the requested duration of validity of the request. The
 	// token issuer may return a token with a different validity duration so a
 	// client needs to check the 'expiration' field in a response.
 	// +optional
-	ExpirationSeconds *int64 `json:"expirationSeconds" protobuf:"varint,4,opt,name=expirationSeconds"`
+	ExpirationSeconds *int64 `json:"expirationSeconds,omitempty" protobuf:"varint,4,opt,name=expirationSeconds"`
 
 	// boundObjectRef is a reference to an object that the token will be bound to.
 	// The token will only be valid for as long as the bound object exists.
@@ -180,17 +180,17 @@ type TokenRequestSpec struct {
 	// BoundObjectRef, but other audiences may not. Keep ExpirationSeconds
 	// small if you want prompt revocation.
 	// +optional
-	BoundObjectRef *BoundObjectReference `json:"boundObjectRef" protobuf:"bytes,3,opt,name=boundObjectRef"`
+	BoundObjectRef *BoundObjectReference `json:"boundObjectRef,omitempty" protobuf:"bytes,3,opt,name=boundObjectRef"`
 }
 
 // TokenRequestStatus is the result of a token request.
 type TokenRequestStatus struct {
 	// token is the opaque bearer token.
 	// +optional
-	Token string `json:"token" protobuf:"bytes,1,opt,name=token"`
+	Token string `json:"token,omitempty" protobuf:"bytes,1,opt,name=token"`
 	// expirationTimestamp is the time of expiration of the returned token.
 	// +optional
-	ExpirationTimestamp metav1.Time `json:"expirationTimestamp" protobuf:"bytes,2,opt,name=expirationTimestamp"`
+	ExpirationTimestamp metav1.Time `json:"expirationTimestamp,omitempty" protobuf:"bytes,2,opt,name=expirationTimestamp"`
 }
 
 // BoundObjectReference is a reference to an object that a token is bound to.
